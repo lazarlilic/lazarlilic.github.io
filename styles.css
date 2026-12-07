@@ -110,6 +110,12 @@ footer{
     border-bottom:1px solid #C5BFBF;
 }
 
+.mailto{
+    text-decoration:none;
+    color:#F15025;
+    font-weight:bold;
+}
+
 /* -- projects -- */
 
 .projects{
@@ -176,6 +182,7 @@ h2{
 
 h5{
     margin-top:5px;
+    font-weight:normal;
 }
 
 
@@ -413,12 +420,18 @@ iframe{
     max-width: 95vw;
     object-fit: contain;
     transition: all 0.2s ease-in-out; 
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#fullscreen.dragging, #fullscreen.dragging img {
+    cursor: grabbing !important;
 }
 
 .zoomed {
     height: 150vh !important; 
     max-width: none !important;
-    cursor: zoom-out;
+    cursor: grab !important;
 }
 
 #fullscreen div{
@@ -432,6 +445,30 @@ iframe{
 #fullscreen div img{
     width:30px;
     height:30px;
+}
+
+#fullscreen #exit {
+    position: fixed;
+    top: 50px;
+    right: 50px;
+    z-index: 9999;
+    align-self: auto;
+}
+
+#fullscreen #exit a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+#fullscreen #exit img {
+    width: 24px;
+    height: 24px;
+    display: block;
 }
 
 
@@ -498,6 +535,7 @@ iframe{
         flex-direction:row;
         border-top:1px solid #C5BFBF;
         padding:30px;
+        padding-bottom:10vh;
         align-items:center;
         justify-content:center;
         gap:15px;
